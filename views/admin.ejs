@@ -1,53 +1,89 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin - Basti Ki Pathshala</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>Admin Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        h1 {
+            background: #333;
+            color: #fff;
+            padding: 15px;
+            text-align: center;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+        th {
+            background: #f4f4f4;
+        }
+        tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+        .search-box {
+            margin: 20px;
+            text-align: center;
+        }
+        .search-box input {
+            padding: 8px;
+            width: 250px;
+        }
+        .search-box button {
+            padding: 8px 12px;
+        }
+    </style>
 </head>
-<body class="bg-light">
+<body>
+    <h1>Admin Dashboard</h1>
 
-<div class="container mt-5">
-    <h1 class="text-center mb-4">📋 Admin Dashboard</h1>
+    <div class="search-box">
+        <form method="get" action="/admin">
+            <input type="text" name="search" value="<%= search || '' %>" placeholder="Search applicants...">
+            <button type="submit">Search</button>
+        </form>
+    </div>
 
-    <!-- Search Form -->
-    <form method="get" action="/admin" class="d-flex justify-content-center mb-4">
-        <input type="text" name="search" value="<%= search %>" 
-               class="form-control w-50 me-2" placeholder="Search applicants...">
-        <button type="submit" class="btn btn-primary">Search</button>
-    </form>
-
-    <!-- Applicants Table -->
-    <table class="table table-bordered table-hover bg-white">
-        <thead class="table-dark">
+    <table>
+        <thead>
             <tr>
                 <th>Name</th>
                 <th>Email</th>
+                <th>Phone</th>
                 <th>Role</th>
+                <th>Date Registered</th>
             </tr>
         </thead>
         <tbody>
-            <% if (applicants.length === 0) { %>
-                <tr>
-                    <td colspan="3" class="text-center text-muted">No applicants found</td>
-                </tr>
-            <% } else { %>
+            <% if (applicants && applicants.length > 0) { %>
                 <% applicants.forEach(applicant => { %>
                     <tr>
-                        <td><%= applicant.name %></td>
-                        <td><%= applicant.email %></td>
-                        <td><%= applicant.role %></td>
+                        <td><%= applicant.name || 'N/A' %></td>
+                        <td><%= applicant.email || 'N/A' %></td>
+                        <td><%= applicant.phone || 'N/A' %></td>
+                        <td><%= applicant.role || 'N/A' %></td>
+                        <td>
+                            <%= applicant.createdAt 
+                                ? new Date(applicant.createdAt).toLocaleString() 
+                                : 'N/A' %>
+                        </td>
                     </tr>
                 <% }) %>
+            <% } else { %>
+                <tr>
+                    <td colspan="5" style="text-align:center;">No applicants found</td>
+                </tr>
             <% } %>
         </tbody>
     </table>
-
-    <div class="text-center mt-4">
-        <a href="/" class="btn btn-secondary">🏠 Back to Home</a>
-    </div>
-</div>
-
 </body>
 </html>

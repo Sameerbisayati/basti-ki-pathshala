@@ -3,6 +3,15 @@ const router = express.Router();
 const mongoose = require('mongoose');
 const Applicant = require('../models/Applicant');
 
+router.get("/admin", async (req, res) => {
+    try {
+        const applicants = await Applicant.find();
+        res.render("admin", { applicants });
+    } catch (err) {
+        console.error(err);
+        res.status(500).send("Error loading admin data");
+    }
+});
 // ✅ Delete Applicant
 router.get('/delete/:id', async (req, res) => {
     try {
